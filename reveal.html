@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Gift Exchange Assignment</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/nacl.min.js"></script>
+</head>
+<body>
+  <div class="reveal-container">
+    <!-- Loading State -->
+    <div id="loading" class="reveal-card">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading your assignment...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div id="error" class="reveal-card error-card hidden">
+      <div class="reveal-icon">!</div>
+      <h2>Oops!</h2>
+      <p id="error-message"></p>
+      <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--color-text-muted);">
+        If you continue to have trouble, please contact the organizer.
+      </p>
+    </div>
+
+    <!-- Reveal State -->
+    <div id="reveal" class="reveal-card hidden">
+      <div class="reveal-icon">🎁</div>
+      <p class="reveal-title">You are giving a gift to:</p>
+      <p id="recipient-name" class="reveal-name"></p>
+      <div id="event-details" class="event-details hidden">
+        <!-- Event details will be rendered here -->
+      </div>
+      <p style="margin-top: 1.5rem; font-size: 0.875rem; color: var(--color-text-muted);">
+        Remember, this is a secret! Don't share who you have.
+      </p>
+    </div>
+  </div>
+
+  <script type="module" src="js/reveal.js"></script>
+</body>
+</html>

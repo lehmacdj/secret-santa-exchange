@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Gift Exchange - Organizer</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/nacl.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Secret Gift Exchange</h1>
+      <p class="description">
+        Organize a fun and anonymous gift exchange with friends and family! Add participants,
+        set event details, and generate personalized email assignments for everyone.
+
+        Details of your exchange are stored only in your browser and not sent to any server.
+      </p>
+    </header>
+
+    <!-- Entry Section -->
+    <section id="entry-section">
+      <!-- Event Details -->
+      <div class="card">
+        <h2>Event Details (Optional)</h2>
+        <div class="form-group">
+          <label for="event-name">Event Name</label>
+          <input type="text" id="event-name" placeholder="e.g., Smith Family 2024">
+        </div>
+        <div class="form-group">
+          <label for="budget">Gift Budget</label>
+          <input type="text" id="budget" placeholder="e.g., $50">
+        </div>
+        <div class="form-group">
+          <label for="exchange-date">Exchange Date</label>
+          <input type="date" id="exchange-date">
+        </div>
+      </div>
+
+      <!-- Participants -->
+      <div class="card">
+        <h2>Participants</h2>
+        <p style="margin-bottom: 1rem; color: var(--color-text-muted); font-size: 0.875rem;">
+          Add at least 3 participants. Each person will be assigned someone to give a gift to.
+        </p>
+        <div id="participant-list" class="participant-list">
+          <!-- Participant rows will be rendered here -->
+        </div>
+        <button type="button" id="add-participant" class="btn-add">
+          + Add Participant
+        </button>
+      </div>
+
+      <!-- Error Display -->
+      <div id="error-display" class="error-display hidden"></div>
+
+      <!-- Generate Button -->
+      <div class="action-buttons">
+        <button type="button" id="generate-btn" class="btn-primary">
+          Generate Assignments
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results-section" class="hidden">
+      <div class="card">
+        <div class="results-header">
+          <div class="results-actions">
+            <button type="button" id="copy-all-btn" class="btn-secondary">
+              Copy All Emails
+            </button>
+            <button type="button" id="start-over-btn" class="btn-outline">
+              Start Over
+            </button>
+          </div>
+        </div>
+
+        <!-- Warning Display -->
+        <div id="warning-display" class="warning-display hidden"></div>
+
+        <!-- Email Template Editor -->
+        <details class="template-editor-section">
+          <summary>Edit Email Template</summary>
+          <div class="template-editor-content">
+            <p class="template-help">
+              Available placeholders: <code>{name}</code>, <code>{eventName}</code>,
+              <code>{link}</code>, <code>{budget}</code>, <code>{date}</code>
+            </p>
+            <textarea id="template-editor" class="template-editor" rows="12"></textarea>
+            <button type="button" id="reset-template-btn" class="btn-outline">
+              Reset to Default
+            </button>
+          </div>
+        </details>
+
+        <!-- Email List -->
+        <div id="email-list" class="email-list">
+          <!-- Email cards will be rendered here -->
+        </div>
+
+        <!-- Organizer Backup Link -->
+        <div class="backup-link-section">
+          <label for="backup-link">Organizer Backup Link</label>
+          <p class="backup-link-help">
+            Save this link to access all participant emails later (e.g., if someone loses theirs).
+          </p>
+          <div class="backup-link-row">
+            <input type="text" id="backup-link" readonly>
+            <button type="button" id="copy-backup-btn" class="btn-primary">Copy Link</button>
+          </div>
+        </div>
+
+        <!-- Reveal Assignments -->
+        <div id="reveal-assignments-section" class="reveal-assignments-section">
+          <button type="button" id="reveal-assignments-btn" class="btn-outline">
+            Reveal Gift Assignments
+          </button>
+        </div>
+
+        <!-- Assignments Preview (hidden by default) -->
+        <div id="assignments-preview" class="assignments-preview hidden"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/organizer.js"></script>
+</body>
+</html>
